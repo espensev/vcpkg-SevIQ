@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO maxbachmann/rapidfuzz-cpp
     REF "v${VERSION}"
-    SHA512 51d3e38ca0ec2592ee5562208180bc11d6e4b4663405d3541768c060e6fef72cb35338a53c03e7411601123e42480b35749fb59530f52dfa99b5ed18d21aa5ec
+    SHA512 cfabb007ea85edd2fd3c2831ef78df424c61ec3f7288b3eca4ac98b5e20da154c37a2dba1e44c9005cc3899094a70ed90d23d9af3240083f6a5ad6faedd3d1ec
     HEAD_REF master
 )
 

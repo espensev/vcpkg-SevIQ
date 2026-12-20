@@ -1,8 +1,13 @@
+# These 32-bit architectures have no built-in manifest platform identifier.
+if("vulkan" IN_LIST FEATURES AND VCPKG_TARGET_ARCHITECTURE MATCHES "^(armv7k|arm64_32|riscv32|loongarch32)$")
+    message(FATAL_ERROR "ggml[vulkan] requires a 64-bit target.")
+endif()
+
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ggml-org/ggml
     REF v${VERSION}
-    SHA512 dd4cad3e3e39ea0f599a6361c4d2fa74c2879e3548c022a995f63d5f54ceac579930eace7037be8df9be9a261d92a0fd7be073a9b28c874d3c660344cb9a50d4
+    SHA512 39a1c100b138ad34c4a7b2b38a3ca5e68877072555b5b663693b53aa10a4abc2889625143d16ada24cb5f8b69ccafa377aa8f7b0b443725c782d46f4a690631b
     HEAD_REF master
     PATCHES
         cmake-config.diff
@@ -68,11 +73,13 @@ vcpkg_cmake_configure(
     OPTIONS
         -DGGML_STATIC=${GGML_STATIC}
         -DGGML_CCACHE=OFF
+        -DGGML_OPENCL_ADRENO_BIN_KERNELS_FETCH=OFF
         -DGGML_BUILD_NUMBER=1
         -DGGML_BUILD_TESTS=OFF
         -DGGML_BUILD_EXAMPLES=OFF
         -DGGML_HIP=OFF
         -DGGML_SYCL=OFF
+        -DGGML_CUDA_NCCL=OFF
         -DGGML_NATIVE=OFF
         -DGGML_AVX=OFF
         -DGGML_AVX2=OFF
