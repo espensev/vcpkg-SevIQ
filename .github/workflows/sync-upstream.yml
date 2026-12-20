@@ -37,15 +37,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git merge upstream/master --no-commit --no-ff; then
-            # GITHUB_TOKEN cannot update workflow files. Keep the fork-owned
-            # workflow tree while syncing every other upstream path.
-            git restore --source=HEAD --staged --worktree -- .github/workflows
+          git merge upstream/master --no-commit --no-ff || {
+            status=$?
+            # Only continue a conflicted merge. Propagate other Git failures.
+            [[ $status == 1 && -n $(git ls-files --unmerged) ]] || exit "$status"
+          }
+          # The fork owns the entire workflow tree, including conflicted paths.
+          git restore --source=HEAD --staged --worktree -- .github/workflows
+          if [[ -n $(git ls-files --unmerged) ]]; then
+            git diff --name-only --diff-filter=U
+            git merge --abort
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+          else
             git commit --no-edit
             echo "conflict=false" >> "$GITHUB_OUTPUT"
-          else
-            git merge --abort || true
-            echo "conflict=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Verify fork workflows are unchanged
@@ -66,7 +71,11 @@ jobs:
         run: |
           TITLE="sync: upstream vcpkg merge needs manual resolution"
           BODY="Automated upstream sync found merge conflicts on $(date -u +%Y-%m-%d). The merge was aborted without committing conflict markers. Run the sync locally, resolve the conflicts, and push master."
-          ISSUE_NUMBER="$(gh issue list --state open --search \"$TITLE in:title\" --json number --jq '.[0].number // empty')"
+          echo "::error::$BODY"
+          if [[ "${{ github.event.repository.has_issues }}" != "true" ]]; then
+            exit 1
+          fi
+          ISSUE_NUMBER="$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')"
           if [ -n "$ISSUE_NUMBER" ]; then
             gh issue comment "$ISSUE_NUMBER" --body "$BODY"
           else
