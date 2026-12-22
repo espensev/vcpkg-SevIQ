@@ -5005,7 +5005,7 @@
       "port-version": 0
     },
     "libcbor": {
-      "baseline": "0.15.1",
+      "baseline": "0.15.2",
       "port-version": 0
     },
     "libcds": {
@@ -9337,7 +9337,7 @@
       "port-version": 0
     },
     "safeint": {
-      "baseline": "3.0.28",
+      "baseline": "3.0.29",
       "port-version": 0
     },
     "safetyhook": {
@@ -9653,7 +9653,7 @@
       "port-version": 0
     },
     "simdjson": {
-      "baseline": "5.4.1",
+      "baseline": "5.5.0",
       "port-version": 0
     },
     "simdutf": {
@@ -10113,7 +10113,7 @@
       "port-version": 1
     },
     "stescobedo92-stellar": {
-      "baseline": "0.1.0",
+      "baseline": "0.2.0",
       "port-version": 0
     },
     "stftpitchshift": {
@@ -11785,7 +11785,7 @@
       "port-version": 0
     },
     "zziplib": {
-      "baseline": "0.13.80",
+      "baseline": "0.13.81",
       "port-version": 0
     }
   }
